@@ -30,7 +30,7 @@ export function Table({
               <th
                 key={label}
                 scope="col"
-                className={`py-1 font-medium ${index ? "text-right" : ""}`}
+                className={`px-2 py-1 font-medium first:pl-0 last:pr-0 ${index ? "text-right" : ""}`}
               >
                 {label}
               </th>
@@ -48,7 +48,7 @@ export function Table({
             rows.map((row) => (
               <tr key={row.key} className="border-b last:border-0">
                 {row.cells.map((cell, index) => (
-                  <td key={index} className={`py-1 ${index ? "text-right tabular-nums" : ""}`}>
+                  <td key={index} className={`px-2 py-1 first:pl-0 last:pr-0 ${index ? "text-right tabular-nums" : ""}`}>
                     {cell}
                   </td>
                 ))}
