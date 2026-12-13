@@ -13,6 +13,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/session";
 import { ApiError, isNotFound, useLecture } from "@/lib/courses";
+import { STUDY_FEATURES } from "@/lib/features";
 import { isGenerating, materialsKey, useMaterials } from "@/lib/materials";
 import { problemCode } from "@/lib/problem";
 import { useReadingTime, useTrack } from "@/lib/track";
@@ -99,6 +100,8 @@ function MaterialsBody({
   const transcript = useTranscript(lectureId);
   const times = new Map((transcript.data?.segments ?? []).map((line) => [line.seq, line.start_ms]));
   const hasNotes = Boolean(view.notes?.content.sections.length);
+  // Teachers keep the tab: a doubted card blocks publishing until they decide on it.
+  const showCards = STUDY_FEATURES || view.can_edit;
   return (
     <>
       {view.can_edit && <ReviewBar lectureId={lectureId} view={view} />}
@@ -111,15 +114,17 @@ function MaterialsBody({
           className="flex flex-col gap-4"
         >
           <Tabs.List aria-label={t("title")} className="flex gap-1 border-b">
-            {(["notes", "summary", "cards"] as const).map((tab) => (
-              <Tabs.Trigger
-                key={tab}
-                value={tab}
-                className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring data-[state=active]:border-primary data-[state=active]:text-foreground"
-              >
-                {t(`tabs.${tab}`)}
-              </Tabs.Trigger>
-            ))}
+            {(["notes", "summary", ...(showCards ? (["cards"] as const) : [])] as const).map(
+              (tab) => (
+                <Tabs.Trigger
+                  key={tab}
+                  value={tab}
+                  className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring data-[state=active]:border-primary data-[state=active]:text-foreground"
+                >
+                  {t(`tabs.${tab}`)}
+                </Tabs.Trigger>
+              ),
+            )}
           </Tabs.List>
           <Tabs.Content
             value="notes"
@@ -133,12 +138,14 @@ function MaterialsBody({
           >
             <SummaryPanel lectureId={lectureId} view={view} times={times} />
           </Tabs.Content>
-          <Tabs.Content
-            value="cards"
-            className="focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <CardsPanel lectureId={lectureId} view={view} times={times} />
-          </Tabs.Content>
+          {showCards && (
+            <Tabs.Content
+              value="cards"
+              className="focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <CardsPanel lectureId={lectureId} view={view} times={times} />
+            </Tabs.Content>
+          )}
         </Tabs.Root>
       )}
     </>

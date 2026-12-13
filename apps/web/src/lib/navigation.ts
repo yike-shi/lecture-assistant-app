@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+import { STUDY_FEATURES } from "./features";
+
 export type Role = "student" | "teacher" | "admin";
 
 export type NavKey =
@@ -42,7 +44,8 @@ const everyone: readonly Role[] = ["student", "teacher", "admin"];
  * Sidebar entries per blueprint section 10. Order here is display order.
  * Admins see everything (they may also teach). Only screens that exist are listed:
  * the flashcards overview, the review queue and system status are not built yet
- * (their keys stay so they can return without new messages).
+ * (their keys stay so they can return without new messages). My activity is listed only
+ * with STUDY_FEATURES.
  */
 export const NAV_ITEMS: readonly NavItem[] = [
   { key: "home", href: "/", icon: Home, roles: everyone },
@@ -59,5 +62,9 @@ export const NAV_ITEMS: readonly NavItem[] = [
 
 /** Items visible to a user holding any of `roles`. No roles means no items. */
 export function navForRoles(roles: readonly Role[]): NavItem[] {
-  return NAV_ITEMS.filter((item) => item.roles.some((role) => roles.includes(role)));
+  return NAV_ITEMS.filter(
+    (item) =>
+      (STUDY_FEATURES || item.key !== "myActivity") &&
+      item.roles.some((role) => roles.includes(role)),
+  );
 }

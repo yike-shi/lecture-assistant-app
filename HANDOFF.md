@@ -353,6 +353,10 @@ Every registered user reads the shared notes inside the site. After they agree, 
 visits and active time per page are recorded; admins see them per user under "User
 behaviour" and download CSV files. Needs migration 0010 and the import command.
 
+Flashcards and My activity are hidden in this release (`apps/web/src/lib/features.ts`).
+Build the web app with `NEXT_PUBLIC_STUDY_FEATURES=on` to show them; the end-to-end tests
+need it, CI sets it.
+
 ### After Milestone K
 
 The milestone plan (A–K, blueprint P0–P8) is complete, plus Milestone L. What remains

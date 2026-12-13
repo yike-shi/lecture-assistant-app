@@ -11,6 +11,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/session";
 import { isNotFound, useLecture, useLectureByToken } from "@/lib/courses";
+import { STUDY_FEATURES } from "@/lib/features";
 import { useTrackOnce } from "@/lib/track";
 
 import { SlidesSection } from "./slides-section";
@@ -90,7 +91,9 @@ export function LecturePage({ lectureId }: { lectureId: string }) {
             <Link href={`/lectures/${l.id}/transcript`}>{t("transcript")}</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href={`/lectures/${l.id}/materials`}>{t("materials")}</Link>
+            <Link href={`/lectures/${l.id}/materials`}>
+              {t(STUDY_FEATURES ? "materials" : "materialsNotes")}
+            </Link>
           </Button>
         </div>
       )}

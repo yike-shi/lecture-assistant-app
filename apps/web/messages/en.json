@@ -364,6 +364,7 @@
     "watchLive": "Watch live",
     "transcript": "Transcript",
     "materials": "Notes and flashcards",
+    "materialsNotes": "Notes",
     "uploadRecording": "Upload a recording"
   },
   "recorder": {
@@ -695,7 +696,7 @@
   },
   "yourData": {
     "downloadTitle": "Your data",
-    "downloadHelp": "Download everything the platform stores about you (profile, courses, sessions, activity and flashcard ratings) as a JSON file.",
+    "downloadHelp": "Download everything the platform stores about you (profile, courses, sessions and activity) as a JSON file.",
     "download": "Download my data",
     "deleteTitle": "Delete my account",
     "deleteHelp": "Your profile, enrollments, study history and activity are deleted for good. Lectures and materials you created as a teacher stay with their course.",

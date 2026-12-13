@@ -364,6 +364,7 @@
     "watchLive": "Suivre en direct",
     "transcript": "Transcription",
     "materials": "Notes et fiches",
+    "materialsNotes": "Notes",
     "uploadRecording": "Importer un enregistrement"
   },
   "recorder": {
@@ -695,7 +696,7 @@
   },
   "yourData": {
     "downloadTitle": "Vos données",
-    "downloadHelp": "Téléchargez tout ce que la plateforme conserve à votre sujet (profil, cours, sessions, activité et évaluations de fiches) au format JSON.",
+    "downloadHelp": "Téléchargez tout ce que la plateforme conserve à votre sujet (profil, cours, sessions et activité) au format JSON.",
     "download": "Télécharger mes données",
     "deleteTitle": "Supprimer mon compte",
     "deleteHelp": "Votre profil, vos inscriptions, votre historique d’étude et votre activité sont supprimés définitivement. Les séances et supports créés en tant qu’enseignant restent dans leur cours.",
