@@ -24,6 +24,7 @@ PAGE_TEXT_CHARS = 3000
 PROMPT_CHARS = 600  # Whisper reads at most ~224 tokens of prompt
 CONTEXT_PAGES = 2
 CONTEXT_CHARS = 1500
+CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 WORD = re.compile(r"[^\W\d_][\w'-]{2,}", re.UNICODE)
 
 
@@ -50,7 +51,8 @@ def read_pages(data: bytes) -> list[str]:
         raise InvalidSlidesError("encrypted")
     if count > MAX_PAGES:
         raise InvalidSlidesError("too-many-pages")
-    return [" ".join((text or "").split())[:PAGE_TEXT_CHARS] for text in texts]
+    # LaTeX math fonts yield NUL and other control characters; Postgres refuses NUL in text.
+    return [" ".join(CONTROL.sub(" ", text or "").split())[:PAGE_TEXT_CHARS] for text in texts]
 
 
 async def slides_for(db: AsyncSession, lecture_id: uuid.UUID) -> LectureSlides | None:

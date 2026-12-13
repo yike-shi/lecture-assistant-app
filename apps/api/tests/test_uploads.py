@@ -131,6 +131,11 @@ async def setup(client: httpx.AsyncClient, make_user: MakeUser) -> tuple[World, 
 # --- Recording upload -------------------------------------------------------------------
 
 
+def test_control_characters_in_page_text_are_dropped() -> None:
+    # Math symbols in LaTeX PDFs; Postgres cannot store a NUL.
+    assert read_pages(pdf("sum \\000 of x")) == ["sum of x"]
+
+
 async def test_uploaded_recording_becomes_a_transcript(  # noqa: PLR0917
     client: httpx.AsyncClient,
     db: AsyncSession,
