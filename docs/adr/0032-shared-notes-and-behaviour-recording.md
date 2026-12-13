@@ -37,7 +37,8 @@ FOLDER`). The formulas look exactly like the PDF on every device, the browser ne
   batch: `page.viewed` and `note.page_read` (active seconds), `note.opened` and
   `ui.clicked`. After a refusal every event from that user's browser is dropped, also the
   older usage events. Sign-in times and app sessions are still kept, as for everyone.
-- Active time stops when the tab is hidden and 120 s after the last input. It is reported
+- Active time stops when the tab is hidden and 10 minutes after the last input
+  (2 minutes until 2026-12-14, too short for a dense page read without scrolling). It is reported
   every 15 s, so little is lost when a browser closes.
 - A click stores the kind of page, a code for what was clicked (`data-track`, or the kind
   of element), the position in percent and, inside a note, its page. It never stores the

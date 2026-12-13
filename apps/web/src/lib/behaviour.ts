@@ -92,8 +92,9 @@ export function clickProperties(event: MouseEvent, pathname: string): ClickPrope
   return properties;
 }
 
-/** Without any input for this long, the user is taken to be away. */
-export const IDLE_MS = 120_000;
+/** Without any input for this long, the user is taken to be away. Long on purpose: a dense
+ * page can be read for many minutes without touching anything. */
+export const IDLE_MS = 600_000;
 
 /** Counts active time: only while `setVisible(true)`, and at most `IDLE_MS` after the last
  * sign of activity. `take` returns the whole seconds counted since the last `take`. */
