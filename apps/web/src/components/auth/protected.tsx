@@ -6,8 +6,11 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
 import { AppShell } from "@/components/app-shell";
+import { BehaviourTracker } from "@/components/behaviour/behaviour-tracker";
+import { ConsentQuestion } from "@/components/behaviour/consent";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { useOptionalAnalytics } from "@/lib/analytics-context";
 import { hasRole, useAuth, useMe } from "@/lib/auth/session";
 import { errorKey } from "@/lib/errors";
 import { loginPath } from "@/lib/return-to";
@@ -23,6 +26,7 @@ export function Protected({ role, children }: { role?: Role; children: React.Rea
   const router = useRouter();
   const { session, signOut } = useAuth();
   const me = useMe();
+  const analytics = useOptionalAnalytics();
   // After "Sign out" the login page should not send the user back here.
   const signingOut = useRef(false);
 
@@ -35,7 +39,8 @@ export function Protected({ role, children }: { role?: Role; children: React.Rea
 
   function leave() {
     signingOut.current = true;
-    void signOut();
+    // Send what is waiting first: after signing out there is no session to send it with.
+    void (analytics?.flush() ?? Promise.resolve()).then(signOut);
   }
 
   if (!session || me.isPending) {
@@ -62,7 +67,7 @@ export function Protected({ role, children }: { role?: Role; children: React.Rea
   const userMenu = (
     <div className="flex items-center gap-3">
       <span className="hidden text-sm sm:inline">{me.data.full_name || me.data.email}</span>
-      <Button variant="outline" onClick={leave}>
+      <Button variant="outline" onClick={leave} data-track="sign-out">
         {t("signOut")}
       </Button>
     </div>
@@ -70,6 +75,8 @@ export function Protected({ role, children }: { role?: Role; children: React.Rea
 
   return (
     <AppShell roles={roles} userMenu={userMenu}>
+      {me.data.tracking_consent === null && <ConsentQuestion />}
+      {me.data.tracking_consent === true && <BehaviourTracker />}
       {role && !hasRole(me.data, role) ? (
         <div>
           <h1 className="mb-2 text-2xl font-semibold">{t("notFoundTitle")}</h1>

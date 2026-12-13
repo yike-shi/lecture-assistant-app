@@ -88,6 +88,34 @@ describe("SignUpForm", () => {
   });
 });
 
+describe("SignUpForm without email confirmation", () => {
+  async function register(login: () => { status?: number; body?: unknown }) {
+    const { store, auth } = setup({
+      "POST /api/v1/auth/signup": () => ({ status: 202, body: { status: "accepted" } }),
+      "POST /api/v1/auth/login": login,
+    });
+    renderWithProviders(<SignUpForm />, { auth });
+    await userEvent.type(screen.getByLabelText("Full name"), "Sam Student");
+    await userEvent.type(screen.getByLabelText("Email"), "sam@example.com");
+    await userEvent.type(screen.getByLabelText("Password"), "long enough pw");
+    await userEvent.click(screen.getByRole("button", { name: "Create account" }));
+    return store;
+  }
+
+  it("signs in at once", async () => {
+    const store = await register(() => ({ body: TOKENS }));
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/"));
+    expect(store.get()?.accessToken).toBe("a");
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
+  it("says when the email already has an account", async () => {
+    await register(() => problem("invalid-credentials", 401));
+    expect(await screen.findByRole("alert")).toHaveTextContent("already has an account");
+    expect(router.push).not.toHaveBeenCalled();
+  });
+});
+
 describe("email-link forms", () => {
   it("reset sends the recovery token and clears it from the address bar", async () => {
     window.history.replaceState(

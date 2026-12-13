@@ -24,6 +24,7 @@ from lecture_assistant.live.sse import router as live_sse_router
 from lecture_assistant.materials.router import router as materials_router
 from lecture_assistant.privacy.router import router as privacy_router
 from lecture_assistant.retention.router import router as retention_router
+from lecture_assistant.shared_notes.router import router as shared_notes_router
 from lecture_assistant.slides.router import router as slides_router
 from lecture_assistant.transcripts.router import router as transcripts_router
 from lecture_assistant.uploads.router import router as uploads_router
@@ -90,4 +91,5 @@ def create_app(
     app.include_router(privacy_router)
     app.include_router(uploads_router)
     app.include_router(slides_router)
+    app.include_router(shared_notes_router)
     return app

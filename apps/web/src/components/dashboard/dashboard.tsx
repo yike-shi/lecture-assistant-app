@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { CourseCard } from "@/components/courses/course-card";
+import { NoteList } from "@/components/notes/note-list";
 import { EmptyState } from "@/components/empty-state";
 import { Alert } from "@/components/ui/alert";
 import { hasRole, useMe } from "@/lib/auth/session";
@@ -27,6 +28,7 @@ export function Dashboard() {
     <div className="flex flex-col gap-8">
       <h1 className="text-2xl font-semibold">{t("welcome", { name })}</h1>
       {me.roles.length === 0 && <Alert>{t("noRole")}</Alert>}
+      <NoteList />
       {hasRole(me, "student") && (
         <section aria-labelledby="student-heading" className="flex flex-col gap-3">
           <h2 id="student-heading" className="text-lg font-semibold">

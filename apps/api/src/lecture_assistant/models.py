@@ -15,6 +15,7 @@ from lecture_assistant.materials.models import (
     Material,
     MaterialVersion,
 )
+from lecture_assistant.shared_notes.models import SharedNote
 from lecture_assistant.slides.models import LectureSlides
 from lecture_assistant.transcripts.models import Transcript, TranscriptSegment, TranslationUnit
 
@@ -39,6 +40,7 @@ __all__ = [
     "ProcessingJob",
     "Recording",
     "RecordingSession",
+    "SharedNote",
     "SystemSetting",
     "Transcript",
     "TranscriptSegment",

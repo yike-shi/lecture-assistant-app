@@ -10,7 +10,7 @@ const AnalyticsContext = createContext<Analytics | null>(null);
 
 /** One analytics queue per tab, sending with the signed-in user's token. */
 export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
-  const { client, store } = useAuth();
+  const { client, store, session } = useAuth();
   const [analytics] = useState(() =>
     createAnalytics({
       client,
@@ -19,6 +19,9 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
     }),
   );
   useEffect(() => analytics.start(), [analytics]);
+  useEffect(() => {
+    if (session === null) analytics.discard();
+  }, [analytics, session]);
   return <AnalyticsContext.Provider value={analytics}>{children}</AnalyticsContext.Provider>;
 }
 

@@ -57,6 +57,8 @@ async def export_user(db: AsyncSession, user: User, now: datetime) -> dict[str, 
                 "roles": roles,
                 "created_at": user.created_at,
                 "last_login_at": user.last_login_at,
+                "tracking_consent": user.tracking_consent,
+                "tracking_consent_at": user.tracking_consent_at,
             }
         ),
         "courses": [_plain(row._asdict()) for row in await db.execute(text(COURSES), params)],

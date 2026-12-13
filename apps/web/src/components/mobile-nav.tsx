@@ -34,6 +34,7 @@ export function MobileNav({ roles }: { roles: readonly Role[] }) {
       <Button
         variant="ghost"
         size="icon"
+        data-track="menu"
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? t("closeMenu") : t("openMenu")}

@@ -163,6 +163,7 @@ test("main screens pass the automated accessibility checks", async ({ page }) =>
     "/admin/users",
     "/admin/courses",
     "/admin/analytics",
+    "/admin/behaviour",
     "/admin/audit-log",
   ];
   const failures: Record<string, string[]> = {};

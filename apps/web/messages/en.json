@@ -18,7 +18,8 @@
     "settings": "Settings",
     "auditLog": "Audit log",
     "openMenu": "Open the menu",
-    "closeMenu": "Close the menu"
+    "closeMenu": "Close the menu",
+    "behaviour": "User behaviour"
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -55,7 +56,8 @@
       "submit": "Create account",
       "submitting": "Creating account…",
       "haveAccount": "Already have an account?",
-      "logIn": "Sign in"
+      "logIn": "Sign in",
+      "exists": "This email already has an account. Sign in instead."
     },
     "forgot": {
       "title": "Reset your password",
@@ -768,5 +770,72 @@
     "replace": "Replace with another PDF",
     "upload": "Upload the slides",
     "tooLarge": "The PDF is larger than 50 MB."
+  },
+  "consent": {
+    "title": "May we record how you use this site?",
+    "what": "If you agree, we record together with your name: which notes you open, how long you read each page, when you visit and for how long, and what you click. Only the administrators of this site can see it.",
+    "choice": "If you say no, you can still read everything. You can change your answer at any time in Settings.",
+    "agree": "I agree",
+    "refuse": "No, do not record",
+    "settingsTitle": "Recording how I use the site",
+    "on": "Recording is on.",
+    "off": "Recording is off.",
+    "stop": "Stop recording",
+    "start": "Allow recording"
+  },
+  "sharedNotes": {
+    "title": "Lecture notes",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "loading": "Loading the notes…",
+    "back": "Back to all notes",
+    "answerFirst": "Answer the question above to open the notes. You can read them whatever you choose.",
+    "pageNavigation": "Pages of the notes",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pageOf": "Page {page} of {total}",
+    "loadingPage": "Loading page {page}…",
+    "pageFailed": "Page {page} could not be loaded.",
+    "retry": "Try again"
+  },
+  "behaviour": {
+    "title": "User behaviour",
+    "intro": "What each user did on the site. Only users who agreed are recorded. Time counts only while the page is visible and the user is active.",
+    "loading": "Loading…",
+    "users": "Users",
+    "noUsers": "No users yet.",
+    "name": "Name",
+    "email": "Email",
+    "consent": "Recording",
+    "consentYes": "Agreed",
+    "consentNo": "Refused",
+    "consentNone": "Not answered",
+    "visits": "Visits",
+    "time": "Active time",
+    "clicks": "Clicks",
+    "notes": "Notes opened",
+    "last": "Last active",
+    "never": "–",
+    "duration": "{minutes, plural, =0 {} other {# min }}{seconds} s",
+    "exportTitle": "Download for Excel",
+    "exportUsers": "Users",
+    "exportVisits": "Visits",
+    "exportPages": "Time per page",
+    "exportEvents": "Every click and action",
+    "exportFailed": "The file could not be downloaded.",
+    "back": "Back to all users",
+    "notesTitle": "Notes read",
+    "noNotes": "No notes opened yet.",
+    "opened": "Opened {count, plural, one {# time} other {# times}} · {time}",
+    "page": "Page {page}",
+    "visitsTitle": "Visits",
+    "noVisits": "No visits recorded.",
+    "start": "Start",
+    "clicksTitle": "Latest clicks",
+    "clicksIntro": "The last 200. The download holds every click.",
+    "noClicks": "No clicks recorded.",
+    "when": "When",
+    "where": "Where",
+    "target": "Clicked on",
+    "whereNote": "{note}, page {page}"
   }
 }

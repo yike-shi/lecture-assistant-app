@@ -55,6 +55,7 @@ export const ME_STUDENT = {
   preferred_language: "en",
   roles: ["student"],
   created_at: "2026-12-01T10:00:00Z",
+  tracking_consent: false,
 } as const;
 
 export const ME_ADMIN = {

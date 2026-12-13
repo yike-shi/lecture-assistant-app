@@ -19,6 +19,9 @@ flashcards that the teacher reviews.
   microphone.
 - How you use the service: pages opened, time watched live, flashcard ratings. No IP
   addresses are stored with this activity.
+- Only if you agree: the shared notes you open, the time you spend on each page, your
+  visits and what you click, together with your name. Only administrators see it. You
+  can refuse or change your mind in Settings; you can read everything either way.
 
 **Why.** To provide the service and to improve teaching (legal basis: the
 university's public-interest teaching mission; [to confirm with the DPO]). Teachers
@@ -53,6 +56,10 @@ de révision que l’enseignant relit.
   captée s’il parle près du micro.
 - Votre utilisation du service : pages ouvertes, temps suivi en direct, évaluations de
   fiches. Aucune adresse IP n’est conservée avec cette activité.
+- Seulement si vous acceptez : les notes partagées que vous ouvrez, le temps passé sur
+  chaque page, vos visites et ce sur quoi vous cliquez, avec votre nom. Seuls les
+  administrateurs le voient. Vous pouvez refuser ou changer d’avis dans Paramètres ;
+  vous pouvez tout lire dans les deux cas.
 
 **Finalités.** Fournir le service et améliorer l’enseignement (base légale : mission
 d’intérêt public d’enseignement de l’université ; [à confirmer avec le DPD]). Les

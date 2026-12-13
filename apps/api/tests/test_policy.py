@@ -21,6 +21,7 @@ USER_ACTIONS = [
     Action.EVENTS_CREATE,
     Action.COURSES_LIST,
     Action.LECTURE_RESOLVE_LINK,
+    Action.SHARED_NOTES_READ,
 ]
 # Need the student role, or a relation to the course (tested below and in the matrix).
 SCOPED_ACTIONS = [a for a in Action if a not in ADMIN_ACTIONS and a not in USER_ACTIONS]

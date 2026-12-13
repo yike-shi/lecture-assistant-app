@@ -9,21 +9,30 @@ import uuid
 from datetime import datetime, timedelta
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, Query, Request, status
+from fastapi import APIRouter, Depends, Query, Request, Response, status
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, StringConstraints, ValidationError
+from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from lecture_assistant.analytics import activity, course_report, reports
+from lecture_assistant.analytics import activity, behaviour, course_report, reports
 from lecture_assistant.analytics.models import AnalyticsEvent
 from lecture_assistant.analytics.registry import REGISTRY
-from lecture_assistant.analytics.schemas import AnalyticsDashboard, CourseAnalytics, MyActivity
+from lecture_assistant.analytics.schemas import (
+    AnalyticsDashboard,
+    BehaviourReport,
+    BehaviourUserDetail,
+    CourseAnalytics,
+    MyActivity,
+)
 from lecture_assistant.analytics.service import now_utc
+from lecture_assistant.audit.service import record_audit
 from lecture_assistant.auth.deps import authorize, get_principal
+from lecture_assistant.auth.models import User
 from lecture_assistant.auth.tokens import TokenVerifier
 from lecture_assistant.core.deps import DbSession, RateLimiterDep, SettingsDep
-from lecture_assistant.core.errors import AppError, ForbiddenError
+from lecture_assistant.core.errors import AppError, ForbiddenError, NotFoundError
 from lecture_assistant.core.ratelimit import RateLimiter, enforce
 from lecture_assistant.courses.service import CourseScope, course_scope
 from lecture_assistant.policy import Action, Principal, can
@@ -144,10 +153,15 @@ async def _store(
     await enforce(limiter, f"events:{principal.id}", EVENTS_RATE_LIMIT)
     now = now_utc()
     session_id: uuid.UUID | None = getattr(request.state, "session_id", None)
+    consent = await db.scalar(select(User.tracking_consent).where(User.id == principal.id))
+    if consent is False:  # refused: nothing from this browser is stored
+        return EventBatchResult(accepted=0, dropped=len(body.events))
     rows: list[dict[str, Any]] = []
     for event in body.events:
         definition = REGISTRY.get(event.event_name)
         if definition is None or not definition.from_client:
+            continue
+        if definition.needs_consent and not consent:
             continue
         occurred_at = event.occurred_at
         if occurred_at.tzinfo is None or not now - MAX_AGE <= occurred_at <= now + MAX_SKEW:
@@ -189,6 +203,70 @@ async def get_dashboard(
 ) -> AnalyticsDashboard:
     """Dashboard figures for the last `days` local days, from the rollups only."""
     return await reports.dashboard(db, days, settings.analytics_timezone)
+
+
+@router.get("/admin/behaviour", operation_id="getBehaviour", tags=["admin"])
+async def get_behaviour(
+    db: DbSession,
+    _admin: Annotated[Principal, Depends(authorize(Action.ADMIN_BEHAVIOUR_READ))],
+) -> BehaviourReport:
+    """Every user with their visits, active time and clicks (ADR 0032)."""
+    return await behaviour.report(db)
+
+
+@router.get("/admin/behaviour/export", operation_id="exportBehaviour", tags=["admin"])
+async def export_behaviour(
+    request: Request,
+    db: DbSession,
+    settings: SettingsDep,
+    admin: Annotated[Principal, Depends(authorize(Action.ADMIN_BEHAVIOUR_READ))],
+    kind: behaviour.ExportKind,
+) -> Response:
+    """The figures as a CSV file that opens in Excel. Audited: it holds personal data."""
+    content = await behaviour.export_csv(db, kind, settings.analytics_timezone)
+    record_audit(
+        db,
+        actor_id=admin.id,
+        action="behaviour.exported",
+        target_type="behaviour",
+        target_id=kind,
+        request=request,
+        settings=settings,
+    )
+    await db.commit()
+    return Response(
+        content,
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="{kind}.csv"',
+            "Cache-Control": "private, no-store",
+        },
+    )
+
+
+@router.get("/admin/behaviour/users/{user_id}", operation_id="getUserBehaviour", tags=["admin"])
+async def get_user_behaviour(
+    request: Request,
+    db: DbSession,
+    settings: SettingsDep,
+    admin: Annotated[Principal, Depends(authorize(Action.ADMIN_BEHAVIOUR_READ))],
+    user_id: uuid.UUID,
+) -> BehaviourUserDetail:
+    """One user's notes, visits and latest clicks. Audited: it is about one person."""
+    detail = await behaviour.user_detail(db, user_id)
+    if detail is None:
+        raise NotFoundError()
+    record_audit(
+        db,
+        actor_id=admin.id,
+        action="behaviour.viewed",
+        target_type="user",
+        target_id=user_id,
+        request=request,
+        settings=settings,
+    )
+    await db.commit()
+    return detail
 
 
 @router.get("/me/activity", operation_id="getMyActivity", tags=["me"])

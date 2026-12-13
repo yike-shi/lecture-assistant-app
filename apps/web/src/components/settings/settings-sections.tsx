@@ -1,5 +1,6 @@
 "use client";
 
+import { ConsentSettings } from "@/components/behaviour/consent";
 import { RetentionSettings } from "@/components/settings/retention-settings";
 import { DeleteAccount, DownloadMyData } from "@/components/settings/your-data";
 import { useMe } from "@/lib/auth/session";
@@ -11,6 +12,7 @@ export function SettingsSections() {
   return (
     <div className="mt-10 flex max-w-2xl flex-col gap-10">
       {me.roles.includes("admin") && <RetentionSettings />}
+      <ConsentSettings />
       <DownloadMyData />
       <DeleteAccount />
     </div>

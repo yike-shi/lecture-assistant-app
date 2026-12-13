@@ -7,6 +7,7 @@ codes: never free text, so transcript content cannot reach analytics.
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -67,12 +68,59 @@ class CourseJoinedProps(Props):
     via: Literal["code", "link"]
 
 
+SitePage = Literal[
+    "home",
+    "note",
+    "courses",
+    "course",
+    "lecture",
+    "live",
+    "transcript",
+    "materials",
+    "study",
+    "activity",
+    "recorder",
+    "settings",
+    "admin",
+    "other",
+]
+NotePage = Annotated[int, Field(ge=1, le=300)]
+DwellSeconds = Annotated[int, Field(ge=1, le=3600)]
+
+
+class PageViewedProps(Props):
+    page: SitePage
+    seconds: DwellSeconds
+
+
+class NoteProps(Props):
+    note: UUID
+
+
+class NotePageReadProps(NoteProps):
+    page: NotePage
+    seconds: DwellSeconds
+
+
+class ClickProps(Props):
+    page: SitePage
+    # What was clicked: a code from the web app ("link.note", "sign-out"), never its text.
+    target: Annotated[str, Field(pattern=r"^[a-z0-9.-]{1,40}$")]
+    # Where in the window, in percent.
+    x: Annotated[int, Field(ge=0, le=100)]
+    y: Annotated[int, Field(ge=0, le=100)]
+    note: UUID | None = None
+    note_page: NotePage | None = None
+
+
 @dataclass(frozen=True)
 class EventDef:
     name: str
     category: Category
     props: type[Props]
     from_client: bool
+    # Stored only for users who agreed to behaviour recording (ADR 0032).
+    needs_consent: bool = False
 
 
 _DEFS = [
@@ -101,6 +149,11 @@ _DEFS = [
     EventDef("flashcards.opened", Category.USAGE, NoProps, from_client=True),
     # engagement: client for reading
     EventDef("notes.read", Category.ENGAGEMENT, NotesReadProps, from_client=True),
+    # behaviour recording: client, only with consent
+    EventDef("page.viewed", Category.ENGAGEMENT, PageViewedProps, True, needs_consent=True),
+    EventDef("ui.clicked", Category.ENGAGEMENT, ClickProps, True, needs_consent=True),
+    EventDef("note.opened", Category.ENGAGEMENT, NoteProps, True, needs_consent=True),
+    EventDef("note.page_read", Category.ENGAGEMENT, NotePageReadProps, True, needs_consent=True),
 ]
 
 REGISTRY: dict[str, EventDef] = {d.name: d for d in _DEFS}

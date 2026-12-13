@@ -347,6 +347,12 @@ future milestones.
   the job; the transcript page shows translation progress), the EN/FR interface
   switch, and Whisper on Windows.
 
+### Shared notes and behaviour recording (implemented, ADR 0032)
+
+Every registered user reads the shared notes inside the site. After they agree, clicks,
+visits and active time per page are recorded; admins see them per user under "User
+behaviour" and download CSV files. Needs migration 0010 and the import command.
+
 ### After Milestone K
 
 The milestone plan (A–K, blueprint P0–P8) is complete, plus Milestone L. What remains

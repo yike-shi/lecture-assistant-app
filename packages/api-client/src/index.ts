@@ -61,6 +61,11 @@ export type ActivityDay = Schemas["ActivityDay"];
 export type CourseAnalytics = Schemas["CourseAnalytics"];
 export type CourseLectureRow = Schemas["CourseLectureRow"];
 export type RetentionPolicy = Schemas["RetentionPolicy"];
+export type SharedNoteOut = Schemas["SharedNoteOut"];
+export type SharedNoteDetail = Schemas["SharedNoteDetail"];
+export type BehaviourUser = Schemas["BehaviourUser"];
+export type BehaviourUserDetail = Schemas["BehaviourUserDetail"];
+export type BehaviourNote = Schemas["BehaviourNote"];
 
 export function createApiClient(baseUrl: string, options: Omit<ClientOptions, "baseUrl"> = {}) {
   return createClient<paths>({ ...options, baseUrl });

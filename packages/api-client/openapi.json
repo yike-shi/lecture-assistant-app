@@ -1114,6 +1114,137 @@
         }
       }
     },
+    "/api/v1/admin/behaviour": {
+      "get": {
+        "tags": [
+          "analytics",
+          "admin"
+        ],
+        "summary": "Get Behaviour",
+        "description": "Every user with their visits, active time and clicks (ADR 0032).",
+        "operationId": "getBehaviour",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BehaviourReport"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/behaviour/export": {
+      "get": {
+        "tags": [
+          "analytics",
+          "admin"
+        ],
+        "summary": "Export Behaviour",
+        "description": "The figures as a CSV file that opens in Excel. Audited: it holds personal data.",
+        "operationId": "exportBehaviour",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "users",
+                "visits",
+                "pages",
+                "events"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/behaviour/users/{user_id}": {
+      "get": {
+        "tags": [
+          "analytics",
+          "admin"
+        ],
+        "summary": "Get User Behaviour",
+        "description": "One user's notes, visits and latest clicks. Audited: it is about one person.",
+        "operationId": "getUserBehaviour",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BehaviourUserDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/activity": {
       "get": {
         "tags": [
@@ -3945,6 +4076,136 @@
           }
         }
       }
+    },
+    "/api/v1/shared-notes": {
+      "get": {
+        "tags": [
+          "shared-notes"
+        ],
+        "summary": "List Shared Notes",
+        "operationId": "listSharedNotes",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharedNoteList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/shared-notes/{note_id}": {
+      "get": {
+        "tags": [
+          "shared-notes"
+        ],
+        "summary": "Get Shared Note",
+        "operationId": "getSharedNote",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Note Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharedNoteDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shared-notes/{note_id}/pages/{page}": {
+      "get": {
+        "tags": [
+          "shared-notes"
+        ],
+        "summary": "Get Shared Note Page",
+        "description": "One page as an image.",
+        "operationId": "getSharedNotePage",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Note Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 300,
+              "minimum": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "image/png": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4365,6 +4626,276 @@
           "next_before_id"
         ],
         "title": "AuditPage"
+      },
+      "BehaviourClick": {
+        "properties": {
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          },
+          "page": {
+            "type": "string",
+            "title": "Page"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "note_page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Page"
+          }
+        },
+        "type": "object",
+        "required": [
+          "occurred_at",
+          "page",
+          "target",
+          "note",
+          "note_page"
+        ],
+        "title": "BehaviourClick"
+      },
+      "BehaviourNote": {
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Note Id"
+          },
+          "course_title": {
+            "type": "string",
+            "title": "Course Title"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "page_count": {
+            "type": "integer",
+            "title": "Page Count"
+          },
+          "opened": {
+            "type": "integer",
+            "title": "Opened"
+          },
+          "seconds": {
+            "type": "integer",
+            "title": "Seconds"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/BehaviourPage"
+            },
+            "type": "array",
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "note_id",
+          "course_title",
+          "title",
+          "page_count",
+          "opened",
+          "seconds",
+          "pages"
+        ],
+        "title": "BehaviourNote"
+      },
+      "BehaviourPage": {
+        "properties": {
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "seconds": {
+            "type": "integer",
+            "title": "Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "page",
+          "seconds"
+        ],
+        "title": "BehaviourPage"
+      },
+      "BehaviourReport": {
+        "properties": {
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/BehaviourUser"
+            },
+            "type": "array",
+            "title": "Users"
+          }
+        },
+        "type": "object",
+        "required": [
+          "users"
+        ],
+        "title": "BehaviourReport"
+      },
+      "BehaviourUser": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "tracking_consent": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tracking Consent"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "visits": {
+            "type": "integer",
+            "title": "Visits"
+          },
+          "seconds": {
+            "type": "integer",
+            "title": "Seconds"
+          },
+          "clicks": {
+            "type": "integer",
+            "title": "Clicks"
+          },
+          "notes": {
+            "type": "integer",
+            "title": "Notes"
+          },
+          "last_active_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Active At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "full_name",
+          "email",
+          "tracking_consent",
+          "created_at",
+          "visits",
+          "seconds",
+          "clicks",
+          "notes",
+          "last_active_at"
+        ],
+        "title": "BehaviourUser"
+      },
+      "BehaviourUserDetail": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/BehaviourUser"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/BehaviourNote"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "visits": {
+            "items": {
+              "$ref": "#/components/schemas/BehaviourVisit"
+            },
+            "type": "array",
+            "title": "Visits"
+          },
+          "clicks": {
+            "items": {
+              "$ref": "#/components/schemas/BehaviourClick"
+            },
+            "type": "array",
+            "title": "Clicks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user",
+          "notes",
+          "visits",
+          "clicks"
+        ],
+        "title": "BehaviourUserDetail"
+      },
+      "BehaviourVisit": {
+        "properties": {
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "last_active_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Active At"
+          },
+          "seconds": {
+            "type": "integer",
+            "title": "Seconds"
+          },
+          "clicks": {
+            "type": "integer",
+            "title": "Clicks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "started_at",
+          "last_active_at",
+          "seconds",
+          "clicks"
+        ],
+        "title": "BehaviourVisit"
       },
       "Block": {
         "properties": {
@@ -6424,6 +6955,17 @@
             "type": "string",
             "format": "date-time",
             "title": "Created At"
+          },
+          "tracking_consent": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tracking Consent"
           }
         },
         "type": "object",
@@ -6433,7 +6975,8 @@
           "full_name",
           "preferred_language",
           "roles",
-          "created_at"
+          "created_at",
+          "tracking_consent"
         ],
         "title": "MeResponse"
       },
@@ -7072,6 +7615,100 @@
           "recording_session_id"
         ],
         "title": "SegmentOut"
+      },
+      "SharedNoteDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "course_title": {
+            "type": "string",
+            "title": "Course Title"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "lecture_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Lecture Date"
+          },
+          "page_count": {
+            "type": "integer",
+            "title": "Page Count"
+          },
+          "pages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "course_title",
+          "title",
+          "lecture_date",
+          "page_count",
+          "pages"
+        ],
+        "title": "SharedNoteDetail"
+      },
+      "SharedNoteList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SharedNoteOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SharedNoteList"
+      },
+      "SharedNoteOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "course_title": {
+            "type": "string",
+            "title": "Course Title"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "lecture_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Lecture Date"
+          },
+          "page_count": {
+            "type": "integer",
+            "title": "Page Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "course_title",
+          "title",
+          "lecture_date",
+          "page_count"
+        ],
+        "title": "SharedNoteOut"
       },
       "SignUpRequest": {
         "properties": {
@@ -7875,6 +8512,17 @@
               }
             ],
             "title": "Preferred Language"
+          },
+          "tracking_consent": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tracking Consent"
           }
         },
         "type": "object",

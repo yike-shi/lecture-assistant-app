@@ -9,6 +9,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { useAuth } from "@/lib/auth/session";
+import { problemCode } from "@/lib/problem";
 import { safeReturnPath } from "@/lib/return-to";
 import { useEmailLink } from "@/lib/auth/use-email-link";
 
@@ -76,8 +77,9 @@ export function SignUpForm() {
   const t = useTranslations("auth.signup");
   const te = useTranslations("errors");
   const router = useRouter();
-  const { plain } = useAuth();
+  const { plain, signIn } = useAuth();
   const { pending, error, run } = useSubmit();
+  const [exists, setExists] = useState(false);
   const [passwordError, setPasswordError] = useState<string | null>(null);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -89,18 +91,34 @@ export function SignUpForm() {
       return;
     }
     setPasswordError(null);
+    setExists(false);
+    const email = value(form, "email");
     const ok = await run(async () => {
       const { error: failure, response } = await plain.POST("/api/v1/auth/signup", {
-        body: { full_name: value(form, "full_name"), email: value(form, "email"), password },
+        body: { full_name: value(form, "full_name"), email, password },
       });
       return response.ok ? undefined : (failure ?? {});
     });
-    if (ok) router.push("/verify-email");
+    if (!ok) return;
+    // Where Supabase does not ask for email confirmation, the account works at once.
+    // Otherwise signing in fails until the link in the email was opened.
+    const { data, error: failure } = await plain
+      .POST("/api/v1/auth/login", { body: { email, password } })
+      .catch(() => ({ data: undefined, error: undefined }));
+    if (data) {
+      signIn(data);
+      router.replace("/");
+    } else if (problemCode(failure) === "invalid-credentials") {
+      setExists(true); // the address already has an account with another password
+    } else {
+      router.push("/verify-email");
+    }
   }
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
       {error && <Alert tone="error">{te(error)}</Alert>}
+      {exists && <Alert tone="error">{t("exists")}</Alert>}
       <Field label={t("fullName")} name="full_name" autoComplete="name" required maxLength={120} />
       <Field label={t("email")} name="email" type="email" autoComplete="email" required />
       <Field

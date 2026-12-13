@@ -31,6 +31,7 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
+      data-track="theme"
       aria-label={label}
       title={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}

@@ -129,6 +129,12 @@ Caddyfile and `production.env.example`; Supabase cloud and Vercel host the rest.
 `/readyz` checks the database and is pinged daily by `.github/workflows/keepalive.yml`.
 Procedure: `docs/hosting/deploy.md`; status: HANDOFF section 6.
 
+Shared notes and behaviour recording (ADR 0032): `shared_notes/` serves notes every user
+may read, imported with `python -m lecture_assistant.shared_notes FOLDER`. Events with
+`needs_consent` are stored only when `users.tracking_consent` is true; a refusal drops all
+client events. Clicks store codes (`data-track`), never element text. `/admin/behaviour` is
+for admins only; per-user views and exports are audited.
+
 Live fan-out settings: `LIVE_STREAM_MAXLEN`, `LIVE_STREAM_TTL_SECONDS` and
 `LIVE_PUBLISH_TIMEOUT_SECONDS`. API/ingest share `REDIS_URL`. Redis publication must
 never block recording indefinitely. Postgres snapshots and paged catch-up repair missed

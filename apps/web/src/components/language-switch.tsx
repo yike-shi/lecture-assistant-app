@@ -21,6 +21,7 @@ export function LanguageSwitch() {
     <Button
       variant="ghost"
       size="icon"
+      data-track="language"
       aria-label={t("switchTo")}
       title={t("switchTo")}
       disabled={pending}

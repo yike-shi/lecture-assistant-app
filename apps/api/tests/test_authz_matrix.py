@@ -72,6 +72,12 @@ ACCESS: dict[tuple[str, str], Access] = {
     ("POST", "/api/v1/admin/invitations"): Access.ADMIN,
     ("GET", "/api/v1/admin/audit-log"): Access.ADMIN,
     ("GET", "/api/v1/admin/analytics/dashboard"): Access.ADMIN,
+    ("GET", "/api/v1/admin/behaviour"): Access.ADMIN,
+    ("GET", "/api/v1/admin/behaviour/export"): Access.ADMIN,
+    ("GET", "/api/v1/admin/behaviour/users/{user_id}"): Access.ADMIN,
+    ("GET", "/api/v1/shared-notes"): Access.USER,
+    ("GET", "/api/v1/shared-notes/{note_id}"): Access.USER,
+    ("GET", "/api/v1/shared-notes/{note_id}/pages/{page}"): Access.USER,
     ("GET", "/api/v1/admin/settings/retention"): Access.ADMIN,
     ("PUT", "/api/v1/admin/settings/retention"): Access.ADMIN,
     ("GET", "/api/v1/courses"): Access.USER,
@@ -228,6 +234,8 @@ def _url(path: str, **ids: object) -> str:
         "role": "teacher",
         "seq": 0,
         "card_id": uuid.uuid4(),
+        "note_id": uuid.uuid4(),
+        "page": 1,
     }
     values.update(ids)
     for name, value in values.items():

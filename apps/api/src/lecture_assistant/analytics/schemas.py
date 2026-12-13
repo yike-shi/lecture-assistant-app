@@ -189,3 +189,58 @@ class CourseAnalytics(Out):
     decks_completed: int | None
     weeks: list[CourseWeek]
     lectures: list[CourseLectureRow]
+
+
+class BehaviourUser(BaseModel):
+    id: uuid.UUID
+    full_name: str
+    email: str
+    # null: not asked yet. Only users who agreed have figures.
+    tracking_consent: bool | None
+    created_at: datetime
+    visits: int
+    seconds: int
+    clicks: int
+    notes: int
+    last_active_at: datetime | None
+
+
+class BehaviourReport(BaseModel):
+    users: list[BehaviourUser]
+
+
+class BehaviourPage(BaseModel):
+    page: int
+    seconds: int
+
+
+class BehaviourNote(BaseModel):
+    note_id: uuid.UUID
+    course_title: str
+    title: str
+    page_count: int
+    opened: int
+    seconds: int
+    pages: list[BehaviourPage]
+
+
+class BehaviourVisit(BaseModel):
+    started_at: datetime
+    last_active_at: datetime
+    seconds: int
+    clicks: int
+
+
+class BehaviourClick(BaseModel):
+    occurred_at: datetime
+    page: str
+    target: str
+    note: str | None
+    note_page: int | None
+
+
+class BehaviourUserDetail(BaseModel):
+    user: BehaviourUser
+    notes: list[BehaviourNote]
+    visits: list[BehaviourVisit]
+    clicks: list[BehaviourClick]

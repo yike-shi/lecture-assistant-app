@@ -66,6 +66,9 @@ class Action(StrEnum):
     # Uploaded recordings use LECTURE_RECORD; slides (Milestone L). Take a `CourseAccess`.
     SLIDES_MANAGE = "lecture:slides:manage"
     SLIDES_READ = "lecture:slides:read"
+    # Shared notes and per-user behaviour (ADR 0032).
+    SHARED_NOTES_READ = "shared-notes:read"
+    ADMIN_BEHAVIOUR_READ = "admin:behaviour:read"
 
 
 @dataclass(frozen=True)
@@ -188,6 +191,8 @@ RULES: dict[Action, Rule] = {
     Action.SLIDES_MANAGE: _course_staff,
     # Students may ask; the router answers 404 until the materials are published.
     Action.SLIDES_READ: course_visible,
+    Action.SHARED_NOTES_READ: _any_user,
+    Action.ADMIN_BEHAVIOUR_READ: _admin,
 }
 
 

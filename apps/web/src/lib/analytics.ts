@@ -60,6 +60,11 @@ export function createAnalytics(options: AnalyticsOptions) {
     }
   }
 
+  /** Forget what was not sent: after signing out, the next person must not get it. */
+  function discard() {
+    queue = [];
+  }
+
   /** One send at a time, so concurrent calls never post the same events twice. */
   function flush(): Promise<void> {
     inFlight ??= send()
@@ -94,7 +99,7 @@ export function createAnalytics(options: AnalyticsOptions) {
     };
   }
 
-  return { track, flush, flushWithBeacon, start, pending: () => queue.length };
+  return { track, flush, flushWithBeacon, discard, start, pending: () => queue.length };
 }
 
 export type Analytics = ReturnType<typeof createAnalytics>;

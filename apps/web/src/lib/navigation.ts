@@ -8,6 +8,7 @@ import {
   Settings,
   Users,
   GraduationCap,
+  MousePointerClick,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -23,6 +24,7 @@ export type NavKey =
   | "users"
   | "courses"
   | "analytics"
+  | "behaviour"
   | "systemStatus"
   | "auditLog"
   | "settings";
@@ -50,6 +52,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { key: "users", href: "/admin/users", icon: Users, roles: ["admin"] },
   { key: "courses", href: "/admin/courses", icon: GraduationCap, roles: ["admin"] },
   { key: "analytics", href: "/admin/analytics", icon: BarChart3, roles: ["admin"] },
+  { key: "behaviour", href: "/admin/behaviour", icon: MousePointerClick, roles: ["admin"] },
   { key: "auditLog", href: "/admin/audit-log", icon: ScrollText, roles: ["admin"] },
   { key: "settings", href: "/settings", icon: Settings, roles: everyone },
 ];

@@ -15,6 +15,7 @@ export function Sidebar({ roles }: { roles: readonly Role[] }) {
             <li key={key}>
               <Link
                 href={href}
+                data-track={`nav.${key.toLowerCase()}`}
                 className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-muted"
               >
                 <Icon aria-hidden="true" className="size-4" />

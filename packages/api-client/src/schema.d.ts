@@ -368,6 +368,66 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/admin/behaviour": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Behaviour
+     * @description Every user with their visits, active time and clicks (ADR 0032).
+     */
+    get: operations["getBehaviour"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/behaviour/export": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Export Behaviour
+     * @description The figures as a CSV file that opens in Excel. Audited: it holds personal data.
+     */
+    get: operations["exportBehaviour"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/admin/behaviour/users/{user_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get User Behaviour
+     * @description One user's notes, visits and latest clicks. Audited: it is about one person.
+     */
+    get: operations["getUserBehaviour"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/me/activity": {
     parameters: {
       query?: never;
@@ -1240,6 +1300,60 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/shared-notes": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Shared Notes */
+    get: operations["listSharedNotes"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/shared-notes/{note_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Shared Note */
+    get: operations["getSharedNote"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/shared-notes/{note_id}/pages/{page}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Shared Note Page
+     * @description One page as an image.
+     */
+    get: operations["getSharedNotePage"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1396,6 +1510,110 @@ export interface components {
       items: components["schemas"]["AuditEntry"][];
       /** Next Before Id */
       next_before_id: number | null;
+    };
+    /** BehaviourClick */
+    BehaviourClick: {
+      /**
+       * Occurred At
+       * Format: date-time
+       */
+      occurred_at: string;
+      /** Page */
+      page: string;
+      /** Target */
+      target: string;
+      /** Note */
+      note: string | null;
+      /** Note Page */
+      note_page: number | null;
+    };
+    /** BehaviourNote */
+    BehaviourNote: {
+      /**
+       * Note Id
+       * Format: uuid
+       */
+      note_id: string;
+      /** Course Title */
+      course_title: string;
+      /** Title */
+      title: string;
+      /** Page Count */
+      page_count: number;
+      /** Opened */
+      opened: number;
+      /** Seconds */
+      seconds: number;
+      /** Pages */
+      pages: components["schemas"]["BehaviourPage"][];
+    };
+    /** BehaviourPage */
+    BehaviourPage: {
+      /** Page */
+      page: number;
+      /** Seconds */
+      seconds: number;
+    };
+    /** BehaviourReport */
+    BehaviourReport: {
+      /** Users */
+      users: components["schemas"]["BehaviourUser"][];
+    };
+    /** BehaviourUser */
+    BehaviourUser: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Full Name */
+      full_name: string;
+      /** Email */
+      email: string;
+      /** Tracking Consent */
+      tracking_consent: boolean | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Visits */
+      visits: number;
+      /** Seconds */
+      seconds: number;
+      /** Clicks */
+      clicks: number;
+      /** Notes */
+      notes: number;
+      /** Last Active At */
+      last_active_at: string | null;
+    };
+    /** BehaviourUserDetail */
+    BehaviourUserDetail: {
+      user: components["schemas"]["BehaviourUser"];
+      /** Notes */
+      notes: components["schemas"]["BehaviourNote"][];
+      /** Visits */
+      visits: components["schemas"]["BehaviourVisit"][];
+      /** Clicks */
+      clicks: components["schemas"]["BehaviourClick"][];
+    };
+    /** BehaviourVisit */
+    BehaviourVisit: {
+      /**
+       * Started At
+       * Format: date-time
+       */
+      started_at: string;
+      /**
+       * Last Active At
+       * Format: date-time
+       */
+      last_active_at: string;
+      /** Seconds */
+      seconds: number;
+      /** Clicks */
+      clicks: number;
     };
     /** Block */
     Block: {
@@ -2150,6 +2368,8 @@ export interface components {
        * Format: date-time
        */
       created_at: string;
+      /** Tracking Consent */
+      tracking_consent: boolean | null;
     };
     /** MyActivity */
     MyActivity: {
@@ -2430,6 +2650,51 @@ export interface components {
       text: string;
       /** Recording Session Id */
       recording_session_id: string | null;
+    };
+    /** SharedNoteDetail */
+    SharedNoteDetail: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Course Title */
+      course_title: string;
+      /** Title */
+      title: string;
+      /**
+       * Lecture Date
+       * Format: date
+       */
+      lecture_date: string;
+      /** Page Count */
+      page_count: number;
+      /** Pages */
+      pages: string[];
+    };
+    /** SharedNoteList */
+    SharedNoteList: {
+      /** Items */
+      items: components["schemas"]["SharedNoteOut"][];
+    };
+    /** SharedNoteOut */
+    SharedNoteOut: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Course Title */
+      course_title: string;
+      /** Title */
+      title: string;
+      /**
+       * Lecture Date
+       * Format: date
+       */
+      lecture_date: string;
+      /** Page Count */
+      page_count: number;
     };
     /** SignUpRequest */
     SignUpRequest: {
@@ -2719,6 +2984,8 @@ export interface components {
       full_name?: string | null;
       /** Preferred Language */
       preferred_language?: string | null;
+      /** Tracking Consent */
+      tracking_consent?: boolean | null;
     };
     /** UpdateUserRequest */
     UpdateUserRequest: {
@@ -3490,6 +3757,88 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["AnalyticsDashboard"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  getBehaviour: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BehaviourReport"];
+        };
+      };
+    };
+  };
+  exportBehaviour: {
+    parameters: {
+      query: {
+        kind: "users" | "visits" | "pages" | "events";
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": unknown;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  getUserBehaviour: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        user_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["BehaviourUserDetail"];
         };
       };
       /** @description Validation Error */
@@ -5190,6 +5539,89 @@ export interface operations {
         };
         content: {
           "application/pdf": unknown;
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  listSharedNotes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SharedNoteList"];
+        };
+      };
+    };
+  };
+  getSharedNote: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        note_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SharedNoteDetail"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  getSharedNotePage: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        note_id: string;
+        page: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "image/png": unknown;
         };
       };
       /** @description Validation Error */

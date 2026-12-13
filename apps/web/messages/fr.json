@@ -18,7 +18,8 @@
     "settings": "Paramètres",
     "auditLog": "Journal d'audit",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "behaviour": "Comportement"
   },
   "theme": {
     "toggle": "Changer de thème",
@@ -55,7 +56,8 @@
       "submit": "Créer le compte",
       "submitting": "Création du compte…",
       "haveAccount": "Vous avez déjà un compte ?",
-      "logIn": "Se connecter"
+      "logIn": "Se connecter",
+      "exists": "Cette adresse a déjà un compte. Connectez-vous."
     },
     "forgot": {
       "title": "Réinitialiser le mot de passe",
@@ -768,5 +770,72 @@
     "replace": "Remplacer par un autre PDF",
     "upload": "Envoyer les diapositives",
     "tooLarge": "Le PDF dépasse 50 Mo."
+  },
+  "consent": {
+    "title": "Pouvons-nous enregistrer votre utilisation du site ?",
+    "what": "Si vous acceptez, nous enregistrons avec votre nom : les notes que vous ouvrez, le temps passé sur chaque page, la date et la durée de vos visites, et ce sur quoi vous cliquez. Seuls les administrateurs du site peuvent le voir.",
+    "choice": "Si vous refusez, vous pouvez quand même tout lire. Vous pouvez changer d’avis à tout moment dans les paramètres.",
+    "agree": "J’accepte",
+    "refuse": "Non, ne pas enregistrer",
+    "settingsTitle": "Enregistrement de mon utilisation du site",
+    "on": "L’enregistrement est activé.",
+    "off": "L’enregistrement est désactivé.",
+    "stop": "Arrêter l’enregistrement",
+    "start": "Autoriser l’enregistrement"
+  },
+  "sharedNotes": {
+    "title": "Notes de cours",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "loading": "Chargement des notes…",
+    "back": "Retour à toutes les notes",
+    "answerFirst": "Répondez à la question ci-dessus pour ouvrir les notes. Vous pourrez les lire quelle que soit votre réponse.",
+    "pageNavigation": "Pages des notes",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "pageOf": "Page {page} sur {total}",
+    "loadingPage": "Chargement de la page {page}…",
+    "pageFailed": "La page {page} n’a pas pu être chargée.",
+    "retry": "Réessayer"
+  },
+  "behaviour": {
+    "title": "Comportement des utilisateurs",
+    "intro": "Ce que chaque utilisateur a fait sur le site. Seuls ceux qui ont accepté sont enregistrés. Le temps ne compte que si la page est visible et l’utilisateur actif.",
+    "loading": "Chargement…",
+    "users": "Utilisateurs",
+    "noUsers": "Aucun utilisateur.",
+    "name": "Nom",
+    "email": "E-mail",
+    "consent": "Enregistrement",
+    "consentYes": "Accepté",
+    "consentNo": "Refusé",
+    "consentNone": "Sans réponse",
+    "visits": "Visites",
+    "time": "Temps actif",
+    "clicks": "Clics",
+    "notes": "Notes ouvertes",
+    "last": "Dernière activité",
+    "never": "–",
+    "duration": "{minutes, plural, =0 {} other {# min }}{seconds} s",
+    "exportTitle": "Télécharger pour Excel",
+    "exportUsers": "Utilisateurs",
+    "exportVisits": "Visites",
+    "exportPages": "Temps par page",
+    "exportEvents": "Tous les clics et actions",
+    "exportFailed": "Le fichier n’a pas pu être téléchargé.",
+    "back": "Retour à tous les utilisateurs",
+    "notesTitle": "Notes lues",
+    "noNotes": "Aucune note ouverte.",
+    "opened": "Ouvert {count, plural, one {# fois} other {# fois}} · {time}",
+    "page": "Page {page}",
+    "visitsTitle": "Visites",
+    "noVisits": "Aucune visite enregistrée.",
+    "start": "Début",
+    "clicksTitle": "Derniers clics",
+    "clicksIntro": "Les 200 derniers. Le téléchargement contient tous les clics.",
+    "noClicks": "Aucun clic enregistré.",
+    "when": "Quand",
+    "where": "Où",
+    "target": "Élément cliqué",
+    "whereNote": "{note}, page {page}"
   }
 }

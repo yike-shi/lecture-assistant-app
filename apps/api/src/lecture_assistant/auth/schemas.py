@@ -71,11 +71,14 @@ class MeResponse(BaseModel):
     preferred_language: str
     roles: list[Role]
     created_at: datetime
+    # Agreed to behaviour recording? Null until the user answers (ADR 0032).
+    tracking_consent: bool | None
 
 
 class UpdateMeRequest(BaseModel):
     full_name: FullName | None = None
     preferred_language: Annotated[str, StringConstraints(max_length=12)] | None = None
+    tracking_consent: bool | None = None
 
 
 class LanguageResponse(BaseModel):

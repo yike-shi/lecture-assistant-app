@@ -95,6 +95,7 @@ async def _me(db: DbSession, principal: Principal) -> MeResponse:
         preferred_language=user.preferred_language,
         roles=sorted(principal.roles),
         created_at=user.created_at,
+        tracking_consent=user.tracking_consent,
     )
 
 
@@ -317,6 +318,7 @@ async def accept_invitation(
         preferred_language=user.preferred_language,
         roles=sorted(Role(r) for r in roles),
         created_at=user.created_at,
+        tracking_consent=user.tracking_consent,
     )
 
 
@@ -348,6 +350,9 @@ async def update_me(
         user.preferred_language = body.preferred_language
     if body.full_name is not None:
         user.full_name = body.full_name
+    if body.tracking_consent is not None and body.tracking_consent != user.tracking_consent:
+        user.tracking_consent = body.tracking_consent
+        user.tracking_consent_at = now_utc()
     await db.commit()
     return await _me(db, principal)
 
